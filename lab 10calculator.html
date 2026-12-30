@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            width: 280px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px #aaa;
+        }
+
+        h2 {
+            color: #1565c0;
+        }
+
+        #display {
+            width: 100%;
+            height: 45px;
+            margin-bottom: 12px;
+            font-size: 22px;
+            text-align: right;
+            box-sizing: border-box;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            background: #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #bdbdbd;
+        }
+
+        .operator {
+            background: #1565c0;
+            color: white;
+        }
+
+        .clear {
+            background: #e53935;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>Simple Calculator</h2>
+
+        <p>Student: Priyobrata Hore</p>
+        <p>CST | 4th Semester | Roll: 267920</p>
+
+        <input type="text" id="display" readonly>
+
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="add('/')">/</button>
+            <button onclick="add('*')">*</button>
+            <button onclick="add('-')">-</button>
+
+            <button onclick="add('7')">7</button>
+            <button onclick="add('8')">8</button>
+            <button onclick="add('9')">9</button>
+            <button class="operator" onclick="add('+')">+</button>
+
+            <button onclick="add('4')">4</button>
+            <button onclick="add('5')">5</button>
+            <button onclick="add('6')">6</button>
+            <button onclick="add('1')">1</button>
+
+            <button onclick="add('2')">2</button>
+            <button onclick="add('3')">3</button>
+            <button onclick="add('0')">0</button>
+            <button onclick="add('.')">.</button>
+
+            <button class="operator" onclick="calculate()">=</button>
+        </div>
+
+        <p>Interest: Photography & Graphic Design</p>
+
+    </div>
+
+    <script>
+        const display = document.getElementById("display");
+
+        function add(value) {
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        function calculate() {
+            try {
+                if (!/^[0-9+\-*/.() ]+$/.test(display.value)) {
+                    throw new Error("Invalid input");
+                }
+
+                const result = Function(
+                    '"use strict"; return (' + display.value + ')'
+                )();
+
+                if (!Number.isFinite(result)) {
+                    throw new Error("Invalid calculation");
+                }
+
+                display.value = result;
+            } catch {
+                display.value = "Error";
+            }
+        }
+    </script>
+
+</body>
+</html>

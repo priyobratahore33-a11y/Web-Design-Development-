@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px #aaa;
+        }
+
+        h2 {
+            color: #1565c0;
+        }
+
+        input {
+            width: 65%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px;
+            background: #1565c0;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #eaf2f8;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        li button {
+            background: #e53935;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>My To-Do List</h2>
+
+        <p>Student: Priyobrata Hore</p>
+        <p>CST | 4th Semester | Roll: 267920</p>
+
+        <input type="text" id="taskInput"
+               placeholder="Enter a task">
+
+        <button onclick="addTask()">Add</button>
+
+        <ul id="taskList"></ul>
+
+        <p>Interest: Photography & Graphic Design</p>
+
+    </div>
+
+    <script>
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        function saveTasks() {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+
+        function showTasks() {
+            const list = document.getElementById("taskList");
+            list.innerHTML = "";
+
+            tasks.forEach((task, index) => {
+                const li = document.createElement("li");
+                const span = document.createElement("span");
+                const button = document.createElement("button");
+
+                span.textContent = task;
+                button.textContent = "Delete";
+                button.onclick = () => deleteTask(index);
+
+                li.append(span, button);
+                list.appendChild(li);
+            });
+        }
+
+        function addTask() {
+            const input = document.getElementById("taskInput");
+            const task = input.value.trim();
+
+            if (task !== "") {
+                tasks.push(task);
+                saveTasks();
+                showTasks();
+                input.value = "";
+            }
+        }
+
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            saveTasks();
+            showTasks();
+        }
+
+        showTasks();
+    </script>
+
+</body>
+</html>
